@@ -36,7 +36,9 @@ Right-click a history row to pin it to the top or delete it. Up to 3 entries can
 
 Press `⌃⌥V` (Control-Option-V) in any app to open a small list next to your text cursor. It shows your most recently used pinned entry and your two most recent copies, or your three most recent copies if nothing is pinned. Press `1`, `2` or `3`, or use the arrow keys and `Return`, and ClipShelf pastes that entry where you were typing. `Esc` closes the list.
 
-Placing the list at the cursor and pasting for you need Accessibility access: System Settings → Privacy & Security → Accessibility → ClipShelf. Without it, the list opens at the mouse pointer and the chosen entry is only put on the clipboard. Apps that don't report their text cursor (some browsers and Electron apps) also get the list at the mouse pointer. Because `make app` signs the app ad hoc, macOS may forget this permission after a rebuild; toggle ClipShelf off and on again in that list.
+Placing the list at the cursor and pasting for you need Accessibility access: System Settings → Privacy & Security → Accessibility → ClipShelf. Without it, the list opens at the mouse pointer, the chosen entry is only put on the clipboard, and the list shows a link to that setting. Apps that don't report their text cursor (some browsers and Electron apps) also get the list at the mouse pointer.
+
+`make app` signs with the first Apple Development certificate in your keychain, so the permission survives rebuilds. Override it with `make app SIGN_IDENTITY=…`. Without a certificate it signs ad hoc, and macOS forgets the permission after each rebuild; remove ClipShelf from that list and add it again.
 
 ## Local data
 

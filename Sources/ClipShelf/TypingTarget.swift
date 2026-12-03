@@ -5,6 +5,10 @@ import Carbon.HIToolbox
 enum TypingTarget {
     private static var hasPromptedForTrust = false
 
+    static let accessibilitySettingsURL = URL(
+        string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
+    )!
+
     static var isTrusted: Bool {
         AXIsProcessTrusted()
     }

@@ -7,6 +7,7 @@ import SwiftUI
 final class QuickPasteState: ObservableObject {
     @Published var entries: [ClipboardEntry] = []
     @Published var highlightedIndex = 0
+    @Published var canPaste = true
 }
 
 @MainActor
@@ -45,6 +46,7 @@ final class QuickPasteController: NSObject, NSWindowDelegate {
 
         state.entries = model.quickPasteEntries
         state.highlightedIndex = 0
+        state.canPaste = TypingTarget.isTrusted
         hostingView.layoutSubtreeIfNeeded()
         let size = hostingView.fittingSize
         panel.setFrame(NSRect(origin: origin(for: size), size: size), display: true)
@@ -184,6 +186,23 @@ struct QuickPasteView: View {
                         if hovering { state.highlightedIndex = index }
                     }
                 }
+            }
+
+            if !state.canPaste {
+                Divider()
+                    .padding(.vertical, 3)
+                Button {
+                    NSWorkspace.shared.open(TypingTarget.accessibilitySettingsURL)
+                } label: {
+                    Label("Allow Accessibility access to paste for you", systemImage: "exclamationmark.triangle")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 4)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
         }
         .padding(5)
